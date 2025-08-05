@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Riddle Page</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #fff0f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #d63384;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin: 10px 0;
+      width: 200px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      background-color: #ffb6c1;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff6f91;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    #nextStepBtn {
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>solve the riddle</h1>
+  <input type="text" id="guessInput" placeholder="Type your answer..." />
+  <button onclick="checkGuess()">guess</button>
+
+  <div class="message" id="message"></div>
+
+  <a href="https://lovehuntfinish.neocities.org/" target="_blank">
+    <button id="nextStepBtn">tap here</button>
+  </a>
+
+  <script>
+    function checkGuess() {
+      const input = document.getElementById("guessInput").value.trim().toLowerCase();
+      const message = document.getElementById("message");
+      const nextStepBtn = document.getElementById("nextStepBtn");
+
+      if (input === "love") {
+        message.textContent = "good job tesoro 🥰 almost there";
+        nextStepBtn.style.display = "inline-block";
+      } else {
+        message.textContent = "nope! try again <3";
+        nextStepBtn.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
